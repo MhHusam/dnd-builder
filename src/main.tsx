@@ -2,6 +2,9 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { reportWebVitals } from './utils/reportWebVitals'
+
+if (import.meta.env.DEV) reportWebVitals()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

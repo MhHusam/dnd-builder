@@ -1,32 +1,37 @@
-# React + TypeScript + Vite
+# Drag-and-Drop Page Builder
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+page builder built with React, TypeScript and Vite. Add blocks from the palette, drag them to reorder, edit them in the properties panel, and save or load the layout as JSON.
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Features
+
+- Add blocks (text, image, button, container) by dragging or clicking.
+- Reorder by dragging the ⠿ handle (keyboard dragging works too).
+- Edit text, URL, font size, colours and alignment, with live preview.
+- Delete with the button or the `Delete` key. `Esc` deselects.
+- Autosaves to localStorage. Export and import the layout as JSON.
+- Responsive layout.
+
+
+## Performance
+
+- Components use `React.memo`. Block content is memoized, so dragging doesn't re-render the other blocks.
+- Handlers are wrapped in `useCallback` and depend only on `dispatch`.
+- Updates replace only the changed block.
+- Saving to localStorage is debounced.
+- measure by web-vits and profiler and lighthouse tools 
+
+## Security
+
+- User text is rendered as React text, with no `dangerouslySetInnerHTML`.
+- Only `http(s)` URLs are accepted, colours must be hex, and font size is clamped.
+- Imported JSON is checked for size and shape, unknown blocks are dropped and every prop is re-validated.
+- Export contains only layout data. There are no secrets in the code.
+ 
